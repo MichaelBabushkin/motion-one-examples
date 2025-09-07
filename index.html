@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Motion One Screen Pinning Demo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="intro-section">
+        <h1>Motion One Screen Pinning Demo</h1>
+        <p>Scroll down to experience advanced pinning animations</p>
+
+        <div class="typewriter-hero">
+            <div class="typewriter-line">
+                <span class="tw-prefix">Motion One makes animations </span>
+                <span id="twText"></span>
+                <span class="tw-caret" aria-hidden="true"></span>
+            </div>
+        </div>
+
+        <div class="scroll-hint">⬇️ Scroll to begin</div>
+    </div>
+
+    <!-- PINNING DEMO 1: Tabbed Pinning with Scroll Navigation -->
+    <div class="pin-container" id="pinDemo1">
+        <div class="pin-spacer">
+            <div class="pinned-content" id="pinnedElement1">
+                <div class="tabbed-interface">
+                    <h2>🎯 Scroll-Controlled Tabs</h2>
+                    
+                    <!-- Tab Navigation -->
+                    <div class="tab-navigation">
+                        <div class="tab-indicator" id="tabIndicator"></div>
+                        <div class="tab-nav-item active" data-tab="0">
+                            <span class="tab-number">01</span>
+                            <span class="tab-title">Introduction</span>
+                        </div>
+                        <div class="tab-nav-item" data-tab="1">
+                            <span class="tab-number">02</span>
+                            <span class="tab-title">Features</span>
+                        </div>
+                        <div class="tab-nav-item" data-tab="2">
+                            <span class="tab-number">03</span>
+                            <span class="tab-title">Benefits</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Tab Content -->
+                    <div class="tab-content-container">
+                        <div class="tab-content active" id="tab-0">
+                            <div class="tab-icon">🚀</div>
+                            <h3>Welcome to Motion One</h3>
+                            <p>A lightweight, powerful animation library that makes creating smooth, performant animations incredibly simple.</p>
+                            <div class="tab-features">
+                                <div class="feature-item">✨ Tiny bundle size</div>
+                                <div class="feature-item">⚡ Hardware accelerated</div>
+                            </div>
+                        </div>
+                        
+                        <div class="tab-content" id="tab-1">
+                            <div class="tab-icon">⚙️</div>
+                            <h3>Powerful Features</h3>
+                            <p>Built-in spring physics, timeline controls, and scroll-triggered animations make complex motion simple.</p>
+                            <div class="tab-features">
+                                <div class="feature-item">🎯 Scroll animations</div>
+                                <div class="feature-item">🎭 Spring physics</div>
+                            </div>
+                        </div>
+                        
+                        <div class="tab-content" id="tab-2">
+                            <div class="tab-icon">💎</div>
+                            <h3>Key Benefits</h3>
+                            <p>Enjoy better performance, smaller bundle sizes, and more intuitive APIs compared to other animation libraries.</p>
+                            <div class="tab-features">
+                                <div class="feature-item">📦 3.8kb gzipped</div>
+                                <div class="feature-item">🎪 Framework agnostic</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Progress Bar -->
+                    <div class="scroll-progress">
+                        <div class="progress-bar" id="scrollProgressBar"></div>
+                        <div class="progress-text" id="scrollProgressText">Scroll to navigate tabs</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PINNING DEMO 2: Image Reveal -->
+    <div class="pin-container" id="pinDemo2">
+        <div class="pin-spacer">
+            <div class="pinned-content" id="pinnedElement2">
+                <div class="image-reveal-container">
+                    <h2>🖼️ Image Reveal Pinning</h2>
+                    <div class="reveal-image" id="revealImage">
+                        <div class="image-overlay" id="imageOverlay"></div>
+                        <div class="reveal-content">
+                            <h3>Beautiful Gradient</h3>
+                            <p>Image reveals as you scroll</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PINNING DEMO 3: Text Animation -->
+    <div class="pin-container" id="pinDemo3">
+        <div class="pin-spacer">
+            <div class="pinned-content" id="pinnedElement3">
+                <div class="text-animation-container">
+                    <h2>✍️ Text Animation Pinning</h2>
+                    <div class="animated-text">
+                        <div class="text-line" id="textLine1">Motion One makes</div>
+                        <div class="text-line" id="textLine2">animations smooth</div>
+                        <div class="text-line" id="textLine3">and performant</div>
+                        <div class="text-line" id="textLine4">with minimal code! 🚀</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- End spacer -->
+    <div class="end-spacer">
+        <h2>🎉 Screen Pinning Complete!</h2>
+        <p>You've experienced scroll-triggered pinning animations with Motion One.</p>
+        
+        <div class="pinning-concepts">
+            <h3>Key Pinning Concepts:</h3>
+            <ul>
+                <li><strong>scroll():</strong> Creates scroll-triggered animations</li>
+                <li><strong>Progress tracking:</strong> Maps scroll position to animation progress</li>
+                <li><strong>Element pinning:</strong> Keeps elements fixed during scroll</li>
+                <li><strong>Tab switching:</strong> Based on scroll progress ranges</li>
+            </ul>
+        </div>
+    </div>
+
+    <script type="module" src="main.js"></script>
+</body>
+</html>

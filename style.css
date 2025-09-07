@@ -1,0 +1,450 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: #1a1a1a;
+    color: #333;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* Intro Section */
+.intro-section {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    text-align: center;
+}
+
+.intro-section h1 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.intro-section p {
+    font-size: 1.2rem;
+    margin-bottom: 40px;
+    opacity: 0.9;
+}
+
+.scroll-hint {
+    font-size: 2rem;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-10px); }
+    60% { transform: translateY(-5px); }
+}
+
+/* --- Typewriter styles --- */
+.typewriter-hero {
+    margin-top: 16px;
+    color: #ffe;
+    font-size: 1.4rem;
+    font-weight: 500;
+}
+
+.typewriter-line {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+}
+
+.tw-prefix { opacity: 0.95; }
+
+/* Blinking caret */
+.tw-caret {
+    display: inline-block;
+    width: 1px;
+    height: 1.2em;
+    background: #fff;
+    margin-left: 2px;
+    animation: blink 1s steps(1, end) infinite;
+}
+
+@keyframes blink { 50% { opacity: 0; } }
+
+/* =================================================================
+   SCREEN PINNING STYLES
+   ================================================================= */
+
+/* Pin Container Structure */
+.pin-container {
+    position: relative;
+    background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+}
+
+.pin-spacer {
+    height: 600vh; /* was 400vh; extend sticky lifespan for tabs */
+    position: relative;
+}
+
+.pinned-content {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-align: center;
+}
+
+/* DEMO 1: Tabbed Pinning Interface */
+#pinDemo1 {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.tabbed-interface {
+    max-width: 900px;
+    width: 90%;
+    color: white;
+    text-align: center;
+}
+
+.tabbed-interface h2 {
+    color: white;
+    margin-bottom: 40px;
+    font-size: 2.5rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+/* Tab Navigation */
+.tab-navigation {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 50px;
+    position: relative;
+    padding: 20px 0;
+}
+
+.tab-indicator {
+    position: absolute;
+    bottom: 0;
+    height: 3px;
+    background: #ffd700;
+    border-radius: 2px;
+    /* Remove CSS transitions to avoid competing with Motion One animate() */
+    transition: none;
+    width: 120px;
+    left: calc(50% - 195px); /* Center for first tab */
+    transform: translateX(0);
+    will-change: transform;
+}
+
+.tab-nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    padding: 15px 20px;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    min-width: 120px;
+}
+
+.tab-nav-item:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+.tab-nav-item.active {
+    background: rgba(255, 255, 255, 0.3);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+}
+
+.tab-number {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #ffd700;
+    margin-bottom: 5px;
+}
+
+.tab-title {
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+/* Tab Content */
+.tab-content-container {
+    min-height: 300px;
+    position: relative;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(15px);
+    border-radius: 20px;
+    padding: 40px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    overflow: hidden; /* prevent any overflow during transitions */
+}
+
+.tab-content {
+    position: absolute;
+    top: 40px;
+    left: 40px;
+    right: 40px;
+    opacity: 0;
+    transform: translateY(30px);
+    text-align: center;
+    pointer-events: none;
+    visibility: hidden; /* hidden by default */
+    z-index: 0;
+    will-change: opacity, transform;
+    transition: opacity 0.45s ease, transform 0.45s ease, visibility 0s linear 0.45s; /* delay visibility change until after fade */
+}
+
+.tab-content.active {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+    visibility: visible;
+    z-index: 1;
+    transition: opacity 0.45s ease, transform 0.45s ease, visibility 0s; /* immediately visible when active */
+    position: absolute; /* keep layout consistent to prevent reflow flicker */
+    top: 40px;
+    left: 40px;
+    right: 40px;
+}
+
+.tab-icon {
+    font-size: 4rem;
+    margin-bottom: 20px;
+    display: block;
+}
+
+.tab-content h3 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    color: white;
+}
+
+.tab-content p {
+    font-size: 1.2rem;
+    line-height: 1.6;
+    margin-bottom: 30px;
+    opacity: 0.9;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.tab-features {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.feature-item {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 12px 20px;
+    border-radius: 25px;
+    font-size: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(10px);
+}
+
+/* Progress Bar */
+.scroll-progress {
+    margin-top: 40px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    padding: 20px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.progress-bar {
+    height: 6px;
+    background: #ffd700;
+    border-radius: 3px;
+    width: 0%;
+    transition: width 0.1s ease;
+    margin-bottom: 10px;
+}
+
+.progress-text {
+    font-size: 1rem;
+    opacity: 0.8;
+}
+
+/* DEMO 2: Image Reveal */
+#pinDemo2 {
+    background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+}
+
+.image-reveal-container h2 {
+    color: white;
+    margin-bottom: 30px;
+    font-size: 2.5rem;
+}
+
+.reveal-image {
+    width: 400px;
+    height: 300px;
+    background: linear-gradient(45deg, #ff6b6b, #ee5a52, #ff9a9e, #fecfef);
+    border-radius: 20px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+
+.image-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: #2c3e50;
+    z-index: 2;
+}
+
+.reveal-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+    color: white;
+}
+
+.reveal-content h3 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+/* DEMO 3: Text Animation */
+#pinDemo3 {
+    background: linear-gradient(135deg, #4ecdc4 0%, #44a08d 100%);
+}
+
+.text-animation-container h2 {
+    color: white;
+    margin-bottom: 50px;
+    font-size: 2.5rem;
+}
+
+.animated-text {
+    max-width: 600px;
+}
+
+.text-line {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: white;
+    margin: 20px 0;
+    opacity: 0;
+    transform: translateY(50px);
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+/* End Spacer */
+.end-spacer {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 80px 20px;
+    color: white;
+    text-align: center;
+}
+
+.end-spacer h2 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    color: white;
+}
+
+.end-spacer p {
+    font-size: 1.2rem;
+    margin-bottom: 40px;
+    opacity: 0.9;
+}
+
+.pinning-concepts {
+    margin-top: 30px;
+    text-align: left;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.pinning-concepts h3 {
+    color: white;
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+}
+
+.pinning-concepts ul {
+    list-style: none;
+    padding: 0;
+}
+
+.pinning-concepts li {
+    margin: 15px 0;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    border-left: 4px solid #ffd700;
+}
+
+.pinning-concepts strong {
+    color: #ffd700;
+}
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+    .intro-section h1 {
+        font-size: 2rem;
+    }
+    
+    .tab-navigation {
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+    }
+    
+    .tab-indicator {
+        display: none;
+    }
+    
+    .tab-features {
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+    }
+    
+    .tabbed-interface h2 {
+        font-size: 2rem;
+    }
+    
+    .tab-content h3 {
+        font-size: 1.5rem;
+    }
+    
+    .tab-content p {
+        font-size: 1rem;
+    }
+    
+    .text-line {
+        font-size: 1.5rem;
+    }
+    
+    .reveal-image {
+        width: 300px;
+        height: 200px;
+    }
+}

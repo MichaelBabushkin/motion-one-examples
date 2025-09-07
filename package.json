@@ -1,0 +1,17 @@
+{
+  "name": "motion-one-demo",
+  "version": "1.0.0",
+  "description": "A demo app to learn Motion One animations",
+  "main": "index.html",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^4.4.0"
+  },
+  "dependencies": {
+    "motion": "^10.16.0"
+  }
+}
